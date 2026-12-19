@@ -1,0 +1,6 @@
+{
+  "name": "IGOR RAFAEL — Links",
+  "description": "Página de apresentação pessoal e central de acesso aos treinamentos, comunidade e conteúdos gratuitos de Igor Rafael.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

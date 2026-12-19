@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-surface: #0b0b0c;
+  --color-surface-raised: #111010;
+  --color-gold: #e9b83f;
+  --color-gold-light: #f6d57a;
+  --color-gold-dark: #a67c1f;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+}
+
+/* Smooth entrance motion using compositor-only properties */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast {
+  animation: toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 60ms;
+}
+
+.delay-2 {
+  animation-delay: 120ms;
+}
+
+.delay-3 {
+  animation-delay: 180ms;
+}
+
+.delay-4 {
+  animation-delay: 240ms;
+}
+
+.delay-5 {
+  animation-delay: 300ms;
+}
+
+.delay-6 {
+  animation-delay: 360ms;
+}
+
+/* Gold metallic text and ambient utilities */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f8e094 0%, #e9b83f 48%, #b98924 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-cta {
+  background: linear-gradient(135deg, #f4cf6a 0%, #e9b83f 55%, #d19d26 100%);
+}
+
+.bg-gold-cta:hover,
+.group:hover .bg-gold-cta-group {
+  background: linear-gradient(135deg, #f9df92 0%, #efc24d 55%, #dcab35 100%);
+}
+
+.bg-gold-cta-group {
+  background: linear-gradient(135deg, #f4cf6a 0%, #e9b83f 55%, #d19d26 100%);
+}
+
+/* Reflexo metálico passando pelos botões (compositor-only) */
+@keyframes button-sheen {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 1;
+  }
+  43%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% 0;
+  width: 44%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 250, 224, 0.14) 28%,
+    rgba(255, 255, 245, 0.62) 50%,
+    rgba(255, 242, 184, 0.18) 72%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  animation: button-sheen 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.btn-sheen-subtle::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 184, 63, 0.08) 28%,
+    rgba(255, 232, 155, 0.38) 50%,
+    rgba(233, 184, 63, 0.1) 72%,
+    transparent 100%
+  );
+  animation-duration: 4.4s;
+}
+
+.btn-sheen-delay-1::after {
+  animation-delay: 0.9s;
+}
+
+.btn-sheen-delay-2::after {
+  animation-delay: 2.1s;
+}
+
+/* Luzinhas douradas percorrendo a borda dos cards (compositor-only rotate) */
+@keyframes border-light-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.card-border-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 52deg,
+    rgba(233, 184, 63, 0.32) 66deg,
+    rgba(255, 232, 148, 0.95) 78deg,
+    rgba(233, 184, 63, 0.38) 90deg,
+    transparent 104deg,
+    transparent 232deg,
+    rgba(233, 184, 63, 0.25) 246deg,
+    rgba(255, 236, 166, 0.9) 258deg,
+    rgba(233, 184, 63, 0.3) 270deg,
+    transparent 286deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: border-light-spin 6s linear infinite;
+}
+
+.card-border-beam-soft {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 58deg,
+    rgba(233, 184, 63, 0.18) 70deg,
+    rgba(255, 228, 138, 0.72) 80deg,
+    rgba(233, 184, 63, 0.22) 92deg,
+    transparent 104deg,
+    transparent 238deg,
+    rgba(233, 184, 63, 0.16) 250deg,
+    rgba(255, 228, 138, 0.65) 260deg,
+    rgba(233, 184, 63, 0.18) 272deg,
+    transparent 284deg
+  );
+  animation-duration: 7.8s;
+}
+
+.beam-delay-1 {
+  animation-delay: -2.2s;
+}
+
+.beam-delay-2 {
+  animation-delay: -5.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-toast,
+  .card-border-beam,
+  .btn-sheen::after {
+    animation: none;
+  }
+
+  .animate-reveal,
+  .animate-toast {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-sheen::after {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
